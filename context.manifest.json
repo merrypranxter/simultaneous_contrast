@@ -1,0 +1,19 @@
+{
+  "name": "simultaneous_contrast",
+  "type": "SURFACE",
+  "title": "Simultaneous Contrast \u2014 These Grays Are Identical",
+  "brief": "Gallery of simultaneous contrast illusions: Adelson\u2019s checker shadow, Munker-White, Chubb, and Hermann grid. The same gray square looks different depending on surround. Interactive sliders let the user adjust surrounds and watch identical colors diverge.",
+  "inputs": [
+    "u_source"
+  ],
+  "outputs": [
+    "generated_mesh"
+  ],
+  "tags": [
+    "generator",
+    "simultaneous-contrast"
+  ],
+  "adjacency": [],
+  "status": "seed",
+  "batch": "E"
+}
