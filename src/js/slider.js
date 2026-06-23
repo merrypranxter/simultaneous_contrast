@@ -32,14 +32,20 @@ export function createSliders(container, { onLumChange, onColorChange }) {
   };
 }
 
+let nextSliderId = 0;
+
 function buildRow(labelText, onChange) {
   const row = document.createElement('div');
   row.className = 'slider-row';
 
+  const id = `slider-${nextSliderId++}`;
+
   const label = document.createElement('label');
   label.textContent = labelText;
+  label.htmlFor = id;
 
   const input = document.createElement('input');
+  input.id = id;
   input.type = 'range';
   input.min = '0';
   input.max = '1';

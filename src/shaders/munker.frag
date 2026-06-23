@@ -11,9 +11,9 @@ out vec4 outColor;
 uniform vec2 u_resolution;
 uniform float u_surroundColorAmt; // 0 = no tint (destroyed) .. 1 = full tint
 
-vec3 tintColor(float amt) {
+vec3 tintColor(float amt, vec3 bg) {
   vec3 base = vec3(0.10, 0.65, 0.95);
-  return mix(vec3(1.0), base, amt);
+  return mix(bg, base, amt);
 }
 
 void main() {
@@ -26,14 +26,19 @@ void main() {
   bool whiteStripe = phase > 0.5;
   vec3 col = whiteStripe ? vec3(1.0) : vec3(0.0);
 
-  vec3 tint = tintColor(u_surroundColorAmt);
+  // Tint A fades toward white (matching bar A's white-stripe background);
+  // tint B fades toward black (matching bar B's black-stripe background) —
+  // otherwise destroy mode (amt = 0) would leave bar B a conspicuous white
+  // rectangle instead of merging back into the grid.
+  vec3 tintA = tintColor(u_surroundColorAmt, vec3(1.0));
+  vec3 tintB = tintColor(u_surroundColorAmt, vec3(0.0));
 
   float barHalfH = 0.12;
   bool inBarA = abs(p.y - 0.35) < barHalfH;
   bool inBarB = abs(p.y + 0.35) < barHalfH;
 
-  if (inBarA && whiteStripe) col = tint;
-  if (inBarB && !whiteStripe) col = tint;
+  if (inBarA && whiteStripe) col = tintA;
+  if (inBarB && !whiteStripe) col = tintB;
 
   outColor = vec4(col, 1.0);
 }

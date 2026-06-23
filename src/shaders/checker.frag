@@ -51,7 +51,7 @@ vec3 checkerShadow(vec2 q) {
 
 vec3 benaryCross(vec2 q) {
   float armHalf = 0.18;
-  float crossValue = 1.0 - u_surroundLum; // surroundLum=1 -> white cross -> illusion destroyed
+  float crossValue = 1.0 - u_surroundLum; // surroundLum=0 -> white cross -> illusion destroyed
   bool onCross = abs(q.x) < armHalf || abs(q.y) < armHalf;
 
   vec3 col = onCross ? vec3(crossValue) : vec3(1.0);

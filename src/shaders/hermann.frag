@@ -42,9 +42,10 @@ void main() {
   }
 
   if (u_variant == 1 && inBounds && onLineX && onLineY) {
-    float phase = hash21(gi) * 6.2831;
+    vec2 intersectionId = gi + round(gf);
+    float phase = hash21(intersectionId) * 6.2831;
     float pulse = 0.5 + 0.5 * sin(u_time * 6.0 + phase);
-    float distToCenter = length(gf - 0.5) / lineFrac;
+    float distToCenter = length(gf - round(gf)) / lineFrac;
     float dotMask = smoothstep(1.0, 0.0, distToCenter);
     col = mix(col, vec3(1.0), dotMask * pulse);
   }

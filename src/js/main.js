@@ -130,6 +130,7 @@ function resize() {
 
 function applyIllusion(i, { resetValues = true } = {}) {
   const cfg = ILLUSIONS[i];
+  destroyOn = false;
   if (resetValues) {
     lum = cfg.lum ? cfg.lum.default : 0.5;
     colorAmt = cfg.color ? cfg.color.default : 0.5;
@@ -140,8 +141,8 @@ function applyIllusion(i, { resetValues = true } = {}) {
   sliders.setColorVisible(!!cfg.color);
   if (cfg.lum) sliders.setLum(lum);
   if (cfg.color) sliders.setColor(colorAmt);
-  sliders.setLumEnabled(!destroyOn);
-  sliders.setColorEnabled(!destroyOn);
+  sliders.setLumEnabled(true);
+  sliders.setColorEnabled(true);
   if (revealOn) updateRevealLabel();
 }
 
@@ -180,7 +181,12 @@ function setDestroy(on) {
 
 function bindInput() {
   window.addEventListener('keydown', (e) => {
-    switch (e.key.toLowerCase()) {
+    const key = e.key.toLowerCase();
+    const isArrowKey = key.startsWith('arrow');
+    if (isArrowKey && e.target instanceof HTMLInputElement && e.target.type === 'range') {
+      return;
+    }
+    switch (key) {
       case ' ':
         e.preventDefault();
         index = (index + 1) % ILLUSIONS.length;
@@ -217,8 +223,6 @@ function bindInput() {
 }
 
 function frame() {
-  resize();
-
   const cfg = currentIllusion();
   const { program, uniforms } = programs.get(cfg.frag);
   gl.useProgram(program);
@@ -256,6 +260,7 @@ async function main() {
 
   setupQuad();
   resize();
+  window.addEventListener('resize', resize);
   bindInput();
   applyIllusion(index);
   requestAnimationFrame(frame);

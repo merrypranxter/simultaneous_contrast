@@ -16,7 +16,7 @@ varies between targets — only the surround around them changes.
 
 ## Benary Cross
 - White field with a black plus-shaped cross through the center.
-- Cross value is `1 - lum`, so `lum = 1` turns the cross white (destroy point).
+- Cross value is `1 - lum`, so `lum = 0` turns the cross white (destroy point).
 - Target A is a small disc touching the cross arm (mostly black surround);
   target B is a disc in the open white field. Both are flat `0.5`.
 

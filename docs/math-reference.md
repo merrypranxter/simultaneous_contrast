@@ -34,7 +34,7 @@ without a projection matrix.
 | Illusion | Slider → meaning | Destroy condition |
 |---|---|---|
 | Checker Shadow | `lum` → board contrast & shadow depth | `lum = 0` (flat board, no shadow) |
-| Benary Cross | `lum` → cross darkness (`1 - lum`) | `lum = 1` (white cross) |
+| Benary Cross | `lum` → cross darkness (`1 - lum`) | `lum = 0` (white cross) |
 | Munker-White | `colorAmt` → stripe tint strength | `colorAmt = 0` (no tint) |
 | Chubb | `colorAmt` → right-panel surround texture contrast | `colorAmt = 0.15` (matches left panel) |
 | Hermann Grid | `lum` → square darkness (`1 - lum`) | `lum = 0` (no squares) |
