@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Simultaneous Contrast — These Grays Are Identical</title>
+  <style>
+    :root { color-scheme: dark; }
+    html, body { margin: 0; height: 100%; background: #000; overscroll-behavior: none; }
+    canvas { display: block; width: 100vw; height: 100vh; touch-action: none; }
+
+    #hud {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #fff;
+    }
+    #hud-title {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    }
+    #hud-caption {
+      position: absolute;
+      top: 38px;
+      left: 16px;
+      font-size: 12px;
+      max-width: 60vw;
+      opacity: 0.6;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    }
+    #hud-reveal {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      font-size: 12px;
+      text-align: right;
+      opacity: 0;
+      transition: opacity 0.2s;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    }
+    #hud-reveal.visible { opacity: 0.9; }
+    #hud-help {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      font-size: 11px;
+      line-height: 1.5;
+      opacity: 0.5;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    }
+
+    #split-panel {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 0;
+      background: #808080;
+      transition: height 0.2s ease;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    #split-panel.visible { height: 18vh; }
+    #split-label {
+      position: absolute;
+      top: 6px;
+      left: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 11px;
+      color: rgba(0, 0, 0, 0.55);
+    }
+
+    #sliders {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-sizing: border-box;
+    }
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 11px;
+      color: #fff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    }
+    .slider-row label { width: 92px; flex-shrink: 0; opacity: 0.75; }
+    .slider-row input[type="range"] { flex: 1; }
+    .slider-row.disabled { opacity: 0.35; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <canvas id="gl"></canvas>
+
+  <div id="hud">
+    <div id="hud-title"></div>
+    <div id="hud-caption"></div>
+    <div id="hud-reveal"></div>
+    <div id="hud-help">SPACE cycle · S split · R reveal · D destroy · ↑↓ luminance · ←→ color</div>
+  </div>
+
+  <div id="split-panel">
+    <div id="split-label">reference gray — identical to every target above</div>
+  </div>
+
+  <div id="sliders"></div>
+
+  <script type="module" src="src/js/main.js"></script>
+</body>
+</html>

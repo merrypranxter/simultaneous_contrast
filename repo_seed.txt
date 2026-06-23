@@ -1,0 +1,24 @@
+# simultaneous_contrast
+
+> the same gray square. different surrounds. it looks different in each. adelson's checker shadow. munker-white. chubb. the brain doesn't measure color. it measures contrast.
+
+**Archetype:** SURFACE. **Distinct from** `kanizsa_shapes` (form illusion, not color) and `chromadepth` (depth mapping, not contrast).
+
+## Adjacency
+- `kanizsa_shapes` — contour completion, brightness interaction
+- `chromadepth` — color-depth mapping, different color mechanism
+- `benham_top` — temporal color, not spatial contrast
+
+## Visual Targets
+- Adelson's checker shadow: two identical grays, one looks dark, one light
+- Munker-White: colored bars change appearance by surrounding stripes
+- Chubb illusion: textured surround changes apparent contrast
+- Hermann grid: gray blobs at intersections
+- Scintillating grid: white dots make the blobs sparkle
+- Interactive: drag sliders to adjust surround luminance and watch the illusion
+
+## Technical Notes
+- Lateral inhibition: surround neurons suppress center response
+- Contrast normalization: brain adjusts to local mean luminance
+- No actual color change in the target — all in the perception
+- Hermann grid: strongest at scotopic (low light) levels
